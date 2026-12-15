@@ -20,8 +20,8 @@ Código de saída: 0 aprovado, 1 reprovado (algum FALHA), 2 erro de uso. AVISO n
 Escala da medida de movimento: cinza 64x36 a 15 quadros por segundo (mede movimento, não detalhe). Os números só
 comparam vídeos medidos por esta mesma ferramenta.
 
-Cópia idêntica em: grokbot-video-playbook/ferramentas, movie-code-motion/qa, peep-videos/scripts/motion-qa,
-transcribe-peep/ferramentas e vista-ideia/tools. Mude na fonte (grokbot-video-playbook) e copie.
+Fonte oficial: peep-videos/scripts/motion-qa (AL-046). Cópias derivadas: grokbot-video-playbook/ferramentas, movie-code-motion/qa,
+transcribe-peep/ferramentas e vista-ideia/tools. Mude aqui por PR e, se quiser, copie.
 """
 import argparse
 import json
