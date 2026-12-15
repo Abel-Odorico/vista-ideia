@@ -4,9 +4,9 @@ Este arquivo vale para qualquer modelo (Claude, Grok, Gemini, GPT, Codex, Cursor
 simples de propósito: cole inteiro no prompt de qualquer IA que for escrever roteiro, montar cena, editar ou
 revisar vídeo. As ferramentas leem o bloco **Limites** no fim, então um número muda aqui e muda em todo lugar.
 
-**Fonte canônica:** `Abel-Odorico/grokbot-video-playbook`, arquivo `regras/RITMO-HUMANO.md`. Os outros
-repositórios (movie-code-motion, peep-videos, transcribe-peep, vista-ideia) guardam uma cópia idêntica.
-Mudou uma regra? Mude na fonte, copie para os outros e suba a `versao` do bloco Limites.
+**Fonte canônica (desde 09/12/2026, AL-046):** este arquivo, em `Abel-Odorico/peep-videos`. Os outros
+repositórios (grokbot-video-playbook, movie-code-motion, transcribe-peep, vista-ideia) guardam cópias derivadas.
+Mudou uma regra? Mude aqui por PR, suba a `versao` do bloco Limites e, se quiser, copie para os outros.
 `python3 regras/conferir_regras.py` confere se a cópia está bem formada; com `--contra <outra cópia>`, se é igual.
 
 **Como uma regra entra aqui:** toda crítica (do Abel, de quem assiste, de um juiz do revisor cego) que apontar
@@ -87,7 +87,8 @@ velocidade de cruzeiro deixa entender.
 ### RH-06 · Música abaixo da voz `[auto]`
 - **Regra:** enquanto alguém fala, a música fica bem abaixo da voz e nunca disputa a palavra.
 - **Limite:** música pelo menos 12 dB abaixo da voz durante a fala (meta 15 dB), medido em loudness momentânea.
-  O arquivo final continua em -16 LUFS e pico real até -1,5 dBTP.
+  O arquivo final fica em -14 LUFS integrados ±1,5 e pico real até -1 dBTP (decisão do Abel de 09/12/2026, AL-047;
+  antes: -16 LUFS e -1,5 dBTP). Conferir e corrigir com `scripts/audio/loudness.py`.
 - **Como medir:** `ritmo_humano.py --voz voz.wav --musica musica.wav` (trilhas separadas, antes da soma).
 - **Data:** 25/11/2026.
 - **Origem:** vídeo [02:31] (música "estourada e competindo com o locutor") e [05:23] ("a música foi para trás,
@@ -131,7 +132,7 @@ velocidade de cruzeiro deixa entender.
 
 | Id | Data | Origem | Regra |
 |---|---|---|---|
-| RC-01 | 24/11/2026 | Abel, ao ver o Palco com as cores dos prints | De referência de outro canal leva-se só layout, tipografia e ritmo. A paleta é sempre a nossa: ADL (azul-profundo `#0B1F3B`, petróleo `#0A4D5C`, terracota `#B85C4E`, dourado `#C9A961`, texto `#F2EFEA`; Manrope nos títulos, Inter no texto) ou a do tema do estilo. |
+| RC-01 | 24/11/2026 | Abel, ao ver o Palco com as cores dos prints | De referência de outro canal leva-se só layout, tipografia e ritmo. A paleta é sempre a nossa: ADL (azul-profundo `#0B1F3B`, petróleo `#0A4D5C`, terracota `#B85C4E`, dourado `#C9A961`, texto `#FAF8F5`; Manrope nos títulos, Inter no texto) ou a do tema do estilo. |
 | RC-02 | 24/11/2026 | Abel: "precisa ser bonito e legível" | Legibilidade vem antes de efeito. Cards com fonte grande, pensando no celular (ele também testa em TV). |
 | RC-03 | 24/11/2026 | Abel | Legenda queimada desligada por padrão (o YouTube já legenda); só em vídeo didático específico, ligada pelo roteiro. |
 | RC-04 | 24/11/2026 | Abel | Repertório grande de transições, mas no máximo 2 tipos por vídeo de até 10 minutos. |

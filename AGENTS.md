@@ -19,7 +19,7 @@ python3 tools/checar_ritmo.py projects/unboxing.json        # antes de renderiza
 python3 tools/ritmo_humano.py output/vista_ideia_unboxing.mp4   # depois: mede o MP4 final
 python3 tools/revisor_cego.py --anterior v1.mp4 --novo v2.mp4   # 2 juízes cegos; sem chave: --juiz manual
 python3 tools/teste_ritmo_humano.py                         # teste das ferramentas
-python3 regras/conferir_regras.py --contra ../grokbot-video-playbook/regras/RITMO-HUMANO.md
+python3 regras/conferir_copia.py                            # a cópia das regras está igual à fonte (peep-videos)?
 ```
 
 Medido em 25/11/2026: o reel de unboxing de 19 s dava 41 arrancadas por minuto. Em 26/11/2026 o Abel decidiu que a
@@ -29,7 +29,8 @@ arrancadas por minuto, 84% em cruzeiro. O original fica em `projects/unboxing-19
 
 ## Como uma regra nova entra
 
-A fonte é `Abel-Odorico/grokbot-video-playbook/regras/RITMO-HUMANO.md`: mude lá, suba a `versao` e copie para cá.
+A fonte é `Abel-Odorico/peep-videos/regras/RITMO-HUMANO.md` (desde 09/12/2026, AL-046): mude lá por PR, suba a `versao`
+e rode lá `python3 scripts/propagar_regras.py copiar --raiz ..`, que copia para cá.
 Crítica do Abel, de quem assiste ou de um juiz que apontou erro de verdade vira linha, com data e as palavras de quem
 disse. Nunca guarde regra só na memória de um modelo.
 

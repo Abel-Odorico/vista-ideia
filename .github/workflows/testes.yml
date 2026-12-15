@@ -1,0 +1,26 @@
+name: testes
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+      - name: cópia das regras igual à fonte (peep-videos)
+        run: python regras/conferir_copia.py
+      - name: regras de ritmo humano bem formadas
+        run: python regras/conferir_regras.py
+      - name: teste do ritmo humano e do revisor cego
+        run: python tools/teste_ritmo_humano.py
+      - name: ritmo do projeto de unboxing
+        run: python tools/checar_ritmo.py projects/unboxing.json
