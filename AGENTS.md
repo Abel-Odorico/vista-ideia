@@ -12,6 +12,8 @@ O repositório gera reels de unboxing (vitools) e guarda o material dos bots de 
    IA que for escrever roteiro, montar cena ou revisar.
 2. **`README.md`**: como o vitools renderiza um projeto JSON.
 
+**`regras/REVISAO-E-DECISOES.md`** (piloto até 09/01/2027): Todo PR leva uma revisão às cegas registrada, com o trecho "Não medido", e todo pedido de decisão ao Abel leva recomendação, padrão e prazo.
+
 ## Ferramentas
 
 ```bash
