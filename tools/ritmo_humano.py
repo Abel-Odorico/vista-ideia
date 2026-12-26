@@ -21,7 +21,7 @@ Escala da medida de movimento: cinza 64x36 a 15 quadros por segundo (mede movime
 comparam vídeos medidos por esta mesma ferramenta.
 
 Fonte oficial: peep-videos/scripts/motion-qa (AL-046). Cópias derivadas: grokbot-video-playbook/ferramentas, movie-code-motion/qa,
-transcribe-peep/ferramentas e vista-ideia/tools. Mude aqui por PR e, se quiser, copie.
+transcribe-peep/ferramentas, vista-ideia/tools e fabrica-de-videos/base. Mude no peep-videos por PR e copie de lá.
 """
 import argparse
 import json

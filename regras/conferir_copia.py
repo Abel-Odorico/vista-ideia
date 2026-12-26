@@ -5,6 +5,9 @@ Este arquivo é copiado, igual, para cada repositório derivado por scripts/prop
 junto com um FONTE.json na mesma pasta. O FONTE.json lista cada arquivo copiado (caminho a partir
 da raiz do repositório) com o sha256 que ele tinha na fonte. Arquivo diferente ou faltando reprova.
 
+O que isto não prova: que a cópia é a versão mais nova. Quem compara com a fonte é
+scripts/propagar_regras.py conferir, no peep-videos.
+
 Para mudar uma regra ou ferramenta copiada: mude no peep-videos por PR e copie de novo
 (python3 scripts/propagar_regras.py copiar --raiz ..). Nunca edite a cópia.
 
@@ -35,7 +38,7 @@ def sha256(f: Path) -> str:
 
 def conferir(fonte_json: Path, raiz: Path) -> list[str]:
     dados = json.loads(fonte_json.read_text(encoding="utf-8"))
-    erros = []
+    erros = [] if dados["arquivos"] else ["FONTE.json sem nenhum arquivo na lista"]
     for caminho, esperado in sorted(dados["arquivos"].items()):
         f = raiz / caminho
         if not f.is_file():
@@ -63,7 +66,7 @@ def main(argv=None) -> int:
             print("  " + e)
         print("Mude no peep-videos por PR e rode lá: python3 scripts/propagar_regras.py copiar --raiz ..")
         return 1
-    print(f"cópia derivada ok: {len(dados['arquivos'])} arquivos iguais à fonte {origem}")
+    print(f"cópia derivada ok: {len(dados['arquivos'])} arquivos sem edição desde a cópia de {origem}")
     return 0
 
 

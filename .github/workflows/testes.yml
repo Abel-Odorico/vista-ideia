@@ -16,7 +16,7 @@ jobs:
           python-version: "3.12"
       - name: ffmpeg
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
-      - name: cópia das regras igual à fonte (peep-videos)
+      - name: cópia das regras sem edição à mão
         run: python regras/conferir_copia.py
       - name: regras de ritmo humano bem formadas
         run: python regras/conferir_regras.py

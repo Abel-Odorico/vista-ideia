@@ -4,9 +4,10 @@ Este arquivo vale para qualquer modelo (Claude, Grok, Gemini, GPT, Codex, Cursor
 simples de propósito: cole inteiro no prompt de qualquer IA que for escrever roteiro, montar cena, editar ou
 revisar vídeo. As ferramentas leem o bloco **Limites** no fim, então um número muda aqui e muda em todo lugar.
 
-**Fonte canônica (desde 09/12/2026, AL-046):** este arquivo, em `Abel-Odorico/peep-videos`. Os outros
-repositórios (grokbot-video-playbook, movie-code-motion, transcribe-peep, vista-ideia) guardam cópias derivadas.
-Mudou uma regra? Mude aqui por PR, suba a `versao` do bloco Limites e, se quiser, copie para os outros.
+**Fonte canônica (desde 09/12/2026, AL-046):** `regras/RITMO-HUMANO.md` no `Abel-Odorico/peep-videos`. Os outros
+repositórios (grokbot-video-playbook, movie-code-motion, transcribe-peep, vista-ideia, fabrica-de-videos) guardam
+cópias derivadas. Mudou uma regra? Mude no peep-videos por PR, suba a `versao` do bloco Limites e copie de lá com
+`scripts/propagar_regras.py`. Nunca edite a cópia. Ferramenta citada que não existe no seu repositório está no peep-videos.
 `python3 regras/conferir_regras.py` confere se a cópia está bem formada; com `--contra <outra cópia>`, se é igual.
 
 **Como uma regra entra aqui:** toda crítica (do Abel, de quem assiste, de um juiz do revisor cego) que apontar
@@ -88,7 +89,8 @@ velocidade de cruzeiro deixa entender.
 - **Regra:** enquanto alguém fala, a música fica bem abaixo da voz e nunca disputa a palavra.
 - **Limite:** música pelo menos 12 dB abaixo da voz durante a fala (meta 15 dB), medido em loudness momentânea.
   O arquivo final fica em -14 LUFS integrados ±1,5 e pico real até -1 dBTP (decisão do Abel de 09/12/2026, AL-047;
-  antes: -16 LUFS e -1,5 dBTP). Conferir e corrigir com `scripts/audio/loudness.py`.
+  antes: -16 LUFS e -1,5 dBTP). Vale para o canal; vídeo fora do canal segue o padrão do estúdio que o fez, escrito no
+  repositório dele (movie-code-motion: -16 LUFS e -1,5 dBTP). Conferir e corrigir com `scripts/audio/loudness.py`.
 - **Como medir:** `ritmo_humano.py --voz voz.wav --musica musica.wav` (trilhas separadas, antes da soma).
 - **Data:** 25/11/2026.
 - **Origem:** vídeo [02:31] (música "estourada e competindo com o locutor") e [05:23] ("a música foi para trás,
