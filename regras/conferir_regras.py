@@ -4,7 +4,7 @@ ferramentas leem, e (com --contra) a cópia é idêntica à de outro repositóri
 
 Uso:
   python3 regras/conferir_regras.py
-  python3 regras/conferir_regras.py --contra ../grokbot-video-playbook/regras/RITMO-HUMANO.md
+  python3 regras/conferir_regras.py --contra ../outro-repo/regras/RITMO-HUMANO.md
 Código de saída: 0 ok, 1 problema.
 """
 import argparse
@@ -64,11 +64,15 @@ def main():
     if a.contra:
         h = lambda p: hashlib.sha256(Path(p).read_bytes()).hexdigest()
         if h(f) != h(a.contra):
-            erros.append(f"diferente de {a.contra}: copie a fonte (grokbot-video-playbook/regras/RITMO-HUMANO.md)")
+            erros.append(f"diferente de {a.contra}: a fonte é regras/RITMO-HUMANO.md do peep-videos (AL-046); atualize a cópia derivada")
     print(f"{f}: {len(ids)} regras ({', '.join(ids)})")
     for e in erros:
         print(f"  ERRO {e}")
     print("  ok" if not erros else f"  {len(erros)} problema(s)")
+    aprendizados = Path(__file__).resolve().parent / "aprendizados" / "registro.yaml"
+    if aprendizados.is_file():
+        print("  aprendizados: " + str(aprendizados) +
+              " (python3 scripts/aprendizado/aprender.py checklist | checar <pasta-ou-mp4>)")
     sys.exit(1 if erros else 0)
 
 

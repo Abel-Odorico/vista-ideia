@@ -1,0 +1,15 @@
+{
+  "fonte": "Abel-Odorico/peep-videos",
+  "commit": "02f6d0a",
+  "data": "2026-12-26",
+  "aviso": "Cópia derivada. Não edite aqui: mude no peep-videos por PR e rode scripts/propagar_regras.py copiar.",
+  "arquivos": {
+    "regras/REVISAO-E-DECISOES.md": "a3521eb0935e99b1fc9828633a7e340dbe2ab4da8cd2bea2de8c9276588a03ab",
+    "regras/RITMO-HUMANO.md": "a736037a2ef37a3f10ade0c9a84d7135ad99f66f352c9a2f032530577640c3c8",
+    "regras/conferir_copia.py": "beb9b2d092f98eda2615c82b62e4a09964940e6c4afea96aaddf88b53d08d94d",
+    "regras/conferir_regras.py": "55a54f4aeda6a881e28b26da18e317297f8e14d6d6b8b39f64f5147b414b6cdd",
+    "tools/revisor_cego.py": "0c985e97719919a22362ae77af5359cae7200fd931cb15307a14abde786155d6",
+    "tools/ritmo_humano.py": "4c9b916403f29dd21a2eaa6936a04b212b90bd9f167148683776d5bd112853d9",
+    "tools/teste_ritmo_humano.py": "6a8bc2d44e6a5a79f3bdc457bb039213d2f57b2b2bca48567fb212a8aefb2837"
+  }
+}

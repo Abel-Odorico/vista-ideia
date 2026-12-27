@@ -4,9 +4,10 @@ Este arquivo vale para qualquer modelo (Claude, Grok, Gemini, GPT, Codex, Cursor
 simples de propósito: cole inteiro no prompt de qualquer IA que for escrever roteiro, montar cena, editar ou
 revisar vídeo. As ferramentas leem o bloco **Limites** no fim, então um número muda aqui e muda em todo lugar.
 
-**Fonte canônica:** `Abel-Odorico/grokbot-video-playbook`, arquivo `regras/RITMO-HUMANO.md`. Os outros
-repositórios (movie-code-motion, peep-videos, transcribe-peep, vista-ideia) guardam uma cópia idêntica.
-Mudou uma regra? Mude na fonte, copie para os outros e suba a `versao` do bloco Limites.
+**Fonte canônica (desde 09/12/2026, AL-046):** `regras/RITMO-HUMANO.md` no `Abel-Odorico/peep-videos`. Os outros
+repositórios (grokbot-video-playbook, movie-code-motion, transcribe-peep, vista-ideia, fabrica-de-videos) guardam
+cópias derivadas. Mudou uma regra? Mude no peep-videos por PR, suba a `versao` do bloco Limites e copie de lá com
+`scripts/propagar_regras.py`. Nunca edite a cópia. Ferramenta citada que não existe no seu repositório está no peep-videos.
 `python3 regras/conferir_regras.py` confere se a cópia está bem formada; com `--contra <outra cópia>`, se é igual.
 
 **Como uma regra entra aqui:** toda crítica (do Abel, de quem assiste, de um juiz do revisor cego) que apontar
@@ -87,7 +88,9 @@ velocidade de cruzeiro deixa entender.
 ### RH-06 · Música abaixo da voz `[auto]`
 - **Regra:** enquanto alguém fala, a música fica bem abaixo da voz e nunca disputa a palavra.
 - **Limite:** música pelo menos 12 dB abaixo da voz durante a fala (meta 15 dB), medido em loudness momentânea.
-  O arquivo final continua em -16 LUFS e pico real até -1,5 dBTP.
+  O arquivo final fica em -14 LUFS integrados ±1,5 e pico real até -1 dBTP (decisão do Abel de 09/12/2026, AL-047;
+  antes: -16 LUFS e -1,5 dBTP). Vale para o canal; vídeo fora do canal segue o padrão do estúdio que o fez, escrito no
+  repositório dele (movie-code-motion: -16 LUFS e -1,5 dBTP). Conferir e corrigir com `scripts/audio/loudness.py`.
 - **Como medir:** `ritmo_humano.py --voz voz.wav --musica musica.wav` (trilhas separadas, antes da soma).
 - **Data:** 25/11/2026.
 - **Origem:** vídeo [02:31] (música "estourada e competindo com o locutor") e [05:23] ("a música foi para trás,
@@ -127,13 +130,29 @@ velocidade de cruzeiro deixa entender.
   ia, não só Claude". Vídeo [03:52 a 04:14]: "cada reclamação de vocês virou uma regra escrita com a data e as
   palavras de quem reclamou".
 
+### RH-10 · A cena conta o que a frase diz `[auto]` com IA
+- **Regra:** a imagem mostra a ação da frase, não só o objeto citado. Antes de desenhar, para cada frase: qual é a
+  ação, quem age sobre o quê, o que precisa aparecer para ela fazer sentido, e três ideias de cena com a mais clara
+  escolhida. Depois de desenhar, um revisor que não desenhou vê só as imagens, sem texto e sem a frase, e diz o que
+  entendeu; se não bater, a cena volta com uma sugestão.
+- **Limite (meta):** nenhuma frase com veredito `nao_conta`. A checagem avisa e sugere; não segura o render.
+- **Como medir:** `cena_conta.py ideias` antes e `cena_conta.py revisar` depois. `--juiz claude` usa o
+  Claude Code em conversa vazia; sem ele, prepara o pacote para outra IA. Quem olha não pode conhecer a frase nem a
+  conversa em que a cena foi feita (subagente conhece, então não serve).
+  Cada comentário do Abel sobre uma cena entra com `cena_conta.py aprender` em `regras/exemplos-cena.json`, com o
+  motivo, e as duas etapas leem esses exemplos.
+- **Data:** 22/12/2026.
+- **Origem:** Abel, 22/12/2026, sobre o Ilustra: "a luneta, para ficar melhor seria legal ela mirar na montanha e ter
+  mais de uma, pois o texto fala de escolher a montanha"; e em seguida: "essa boa ideia que eu gostaria que o sistema
+  fosse capaz de gerar sozinho".
+
 ## Regras da casa já decididas (RC), que qualquer IA também precisa saber
 
 | Id | Data | Origem | Regra |
 |---|---|---|---|
-| RC-01 | 24/11/2026 | Abel, ao ver o Palco com as cores dos prints | De referência de outro canal leva-se só layout, tipografia e ritmo. A paleta é sempre a nossa: ADL (azul-profundo `#0B1F3B`, petróleo `#0A4D5C`, terracota `#B85C4E`, dourado `#C9A961`, texto `#F2EFEA`; Manrope nos títulos, Inter no texto) ou a do tema do estilo. |
+| RC-01 | 24/11/2026 | Abel, ao ver o Palco com as cores dos prints | De referência de outro canal leva-se só layout, tipografia e ritmo. A paleta é sempre a nossa: ADL (azul-profundo `#0B1F3B`, petróleo `#0A4D5C`, terracota `#B85C4E`, dourado `#C9A961`, texto `#FAF8F5`; Manrope nos títulos, Inter no texto) ou a do tema do estilo. |
 | RC-02 | 24/11/2026 | Abel: "precisa ser bonito e legível" | Legibilidade vem antes de efeito. Cards com fonte grande, pensando no celular (ele também testa em TV). |
-| RC-03 | 24/11/2026 | Abel | Legenda queimada desligada por padrão (o YouTube já legenda); só em vídeo didático específico, ligada pelo roteiro. |
+| RC-03 | 24/11/2026, revista em 22/12/2026 | Abel: "nem sempre vamos usar legenda, hoje em dia quase não tenho usado, deveria ser algo tratado na pré produção" | Legenda queimada é escolha da pré-produção de cada vídeo, junto com estilo e formato, escrita no roteiro (`"legenda": true` ou `false`). Sem escolha, desligada (o YouTube já legenda). |
 | RC-04 | 24/11/2026 | Abel | Repertório grande de transições, mas no máximo 2 tipos por vídeo de até 10 minutos. |
 | RC-05 | 24/11/2026 | Abel | Estilo novo entra como repertório a mais; nunca remover nem substituir o que já existe. |
 | RC-06 | 25/11/2026 | Abel, sobre o corte com efeitos do transcribe | Antes de entregar, comparar com a versão aprovada: cor e nitidez em 3 quadros (cor de pelo menos 80%, nitidez de pelo menos 70%); gravação HDR do iPhone convertida para BT.709. |
@@ -141,8 +160,9 @@ velocidade de cruzeiro deixa entender.
 ## Ordem de trabalho que estas regras pedem
 
 1. Roteiro: uma ideia por ato, com respiro no fim de cada ideia (RH-05).
+   Depois, três ideias de cena por frase e a escolhida, antes de desenhar (RH-10).
 2. Cena: montada antes da fala, elementos a meia luz e o holofote preso à palavra (RH-03, RH-04).
-3. Cards parados: olhar a folha no tamanho de celular (RH-07, RC-02).
+3. Cards parados: olhar a folha no tamanho de celular (RH-07, RC-02) e passar pelo revisor que só vê as imagens (RH-10).
 4. Render e medida: `ritmo_humano.py` no arquivo final (RH-01, RH-02, RH-04, RH-05, RH-06).
 5. Revisor cego contra a versão anterior (RH-08). Erro grave volta para o passo que o causou.
 6. O que a revisão ou o Abel apontar de novo vira regra aqui (RH-09).
@@ -151,7 +171,7 @@ velocidade de cruzeiro deixa entender.
 
 ```json
 {
-  "versao": "2026-11-25.1",
+  "versao": "2026-12-22.2",
   "arrancadas_por_minuto": {"meta": 22, "maximo": 30},
   "cruzeiro_fracao_min": 0.8,
   "dado_fixo_min_s": 1.5,

@@ -31,7 +31,7 @@ Uso:
 Saída: <saida>/relatorio.json e <saida>/RELATORIO.md (padrão: revisao-cega/ ao lado do vídeo novo).
 Código de saída: 0 sem ajuste pedido, 1 ajustes pedidos (ou a anterior venceu), 2 erro de uso ou de juiz.
 
-Cópia idêntica em: grokbot-video-playbook/ferramentas (fonte), movie-code-motion/qa, peep-videos/scripts/motion-qa,
+Fonte oficial: peep-videos/scripts/motion-qa (AL-046). Cópias derivadas: grokbot-video-playbook/ferramentas, movie-code-motion/qa,
 transcribe-peep/ferramentas e vista-ideia/tools. Precisa do ritmo_humano.py na mesma pasta.
 """
 import argparse
